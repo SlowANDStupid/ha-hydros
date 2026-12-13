@@ -1,4 +1,8 @@
-## 0.4.2-wallskm.8
+## 0.4.2-fork.9
+
+- Rename the fork's version suffix (no functional changes).
+
+## 0.4.2-fork.8
 
 - import_history: read the statistics unit from `unit_of_measurement` (the
   wrong key left temperatures unconverted, which would have imported °C values
@@ -7,17 +11,17 @@
   input, so manual-test inputs that only exist in the daily log are imported
   right up to today instead of only before the 2-hour window.
 
-## 0.4.2-wallskm.7
+## 0.4.2-fork.7
 
 - `hydros.import_history` also posts its summary as a persistent notification
   (and to the log), since a full run can outlast a caller's response timeout.
 
-## 0.4.2-wallskm.6
+## 0.4.2-fork.6
 
 - Fix `sample_time` for iV results: the state document's `time` is in epoch
   seconds, not milliseconds.
 
-## 0.4.2-wallskm.5
+## 0.4.2-fork.5
 
 - iV test results (Alkalinity, Samp pH, Samp SAL) are read straight from the
   state document's `value`/`time` fields: exact app values and real test time
@@ -26,7 +30,7 @@
   in the daily (`1d`) log: discovery now looks back 365 days at `1d`, and their
   values are read from the daily log (`sample_date` attribute).
 
-## 0.4.2-wallskm.4
+## 0.4.2-fork.4
 
 - `sample_time` now reports when a test value first appeared in the log, not
   the newest 10-minute repeat of it.
@@ -34,14 +38,14 @@
   (including `events`) and the state document's input keys, to find where
   manual inputs live. No credentials included.
 
-## 0.4.2-wallskm.3
+## 0.4.2-fork.3
 
 - Sampled inputs: query 10-minute log detail one week at a time and 2-hour
   detail a month at a time (the API rejected a 30-day 10-minute query). A failed
   window no longer stops the others.
 - API errors in logs now include the HTTP status and response body.
 
-## 0.4.2-wallskm.2
+## 0.4.2-fork.2
 
 - New action `hydros.import_history`: one-time copy of the history Hydros still
   keeps (10-minute detail for ~33 days, 2-hour to ~93 days, daily to ~365 days)
@@ -51,7 +55,7 @@
   Temperatures are converted to the statistics unit (e.g. °F). Sensors without
   statistics yet are skipped and reported; run again after an hour.
 
-## 0.4.2-wallskm.1 (fork)
+## 0.4.2-fork.1 (fork)
 
 ### Fixed
 - Sampled inputs (iV tester results such as Alkalinity, Samp pH, Samp SAL) stayed `unknown`:
